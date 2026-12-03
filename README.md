@@ -1,25 +1,19 @@
-# Cody's Dotfiles
+# dotfiles
 
-This repository contains my personal `zsh` configuration.
+How I like things configured.
 
-## Installation
+## Install
 
-The included script automates the entire process, and is idempotent.
+```bash
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/codysmithd/dotfiles/main/install.sh)"
+```
 
-1.  **Clone the repository:**
-    ```shell
-    git clone https://github.com/codysmithd/dotfiles.git ~/.codysmithd-dotfiles
-    ```
+_(Requires `git`, `zsh`, and `curl`.)_
 
-2.  **Run the installer:**
-    ```shell
-    ./install.sh
-    ```
+## Local config
 
-## Submodules
+Put machine-specific files in `~/.config/zsh/conf.d/*.zsh` (respects `XDG_CONFIG_HOME`) or `~/.zshrc.local`. Both load after `zsh/*.zsh`.
 
-Contains the following submodules in `third_party/` to be batteries-included:
+## Updating
 
-*   [Powerlevel10k](https://github.com/romkatv/powerlevel10k): A fast and flexible theme.
-*   [zsh-syntax-highlighting](https://github.com/zsh-users/zsh-syntax-highlighting): Provides command-line syntax highlighting.
-*   [zsh-defer](https://github.com/romkatv/zsh-defer): Defers plugin initialization to speed up shell startup.
+Interactive shells check for updates quietly in the background at most once every 15 minutes (only pulling when clean and on `main`). Run `~/.dotfiles/install.sh` to update manually.
